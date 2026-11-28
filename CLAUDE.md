@@ -28,11 +28,9 @@ npm run build     # production build to frontend/dist
 npm run preview   # serve the build
 ```
 
-Server only: `npm test` runs Vitest (`server/test/`). The frontend has no test framework.
+Server only: `npm start` runs the API without reload; `npm test` runs Vitest (`server/test/`). The frontend has no test framework.
 
-Known broken scripts (don't rely on them):
-- `server` `npm start` runs `node index.js`, but there is no `index.js`; the entry point is `src/server.js`.
-- `frontend` `npm run dev:server` uses `--prefix server`, which resolves to `frontend/server` (doesn't exist), not `../server`.
+CI (`.github/workflows/ci.yml`) runs frontend lint + build and server tests on every push to `main` and on pull requests.
 
 ## Environment
 
