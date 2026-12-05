@@ -9,6 +9,6 @@ export function validateCity(req, res, next) {
     throw new AppError(400, "City name contains invalid characters");
   }
 
-  res.locals.city = city;   // pass the cleaned value to the next handler
-  next();                   // continue to the controller
+  res.locals.city = city; // pass the cleaned value to the next handler
+  next(); // continue to the controller
 }

@@ -10,9 +10,9 @@ import { errorHandler } from "./middleware/errorHandler.js";
 const app = express();
 
 // Runs for EVERY request, in this order
-app.use(helmet());                                   // safe HTTP headers
-app.use(cors({ origin: env.CLIENT_ORIGIN }));        // only your frontend may call
-app.use(express.json());                             // parse JSON bodies
+app.use(helmet()); // safe HTTP headers
+app.use(cors({ origin: env.CLIENT_ORIGIN })); // only your frontend may call
+app.use(express.json()); // parse JSON bodies
 app.use("/api", rateLimit({ windowMs: 60_000, limit: 60 })); // 60 req/min per IP
 
 app.get("/health", (req, res) => {
