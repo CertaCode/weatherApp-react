@@ -36,7 +36,7 @@ The lowest temperature during Tonight.
 _Avoid_: today's low (the calendar-day minimum usually falls before dawn and has already passed)
 
 **Humidity**:
-Relative humidity, in percent. This is what the droplet icon's number means on the Today page.
+Relative humidity, in percent. This is what the droplet icon's number means on the Today and Hourly pages.
 _Avoid_: using the droplet number to mean chance of rain
 
 ## Forecasts

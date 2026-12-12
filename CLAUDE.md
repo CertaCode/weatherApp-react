@@ -61,8 +61,8 @@ Current endpoints: `GET /health`, `GET /api/weather/forecast?city=...`.
 - **Navigation** has no router. `App.jsx` holds `page` state (`"today" | "hourly" | "7days"`) and conditionally renders a page from `pages/`. `Navbar` receives `activePage`/`onNavigate`.
 - **Structure**: `pages/` composes `features/weather/` components; `components/layout` and `components/ui` (Card, Carousel) are generic. Each component imports its own co-located `.css` file (plain CSS, no CSS modules or Tailwind).
 - **Data fetching**: the pattern is service function (`services/weatherService.js`) → custom hook (`hooks/useForecast.js`) → page. `useForecast` tracks which city the stored result belongs to, so `loading` is derived and stale results are hidden. It aborts the request on city change (`getForecast` forwards the `signal` to axios), and the page renders the `{ error }` message from the server.
-- **Today page** (`WeatherDashboard`) makes the single `useForecast` call (city hardcoded as the `CITY` constant, `"Hamburg"`) and passes slices to the presentational cards (`TodaysWeather`, `CurrentWeather`, `HourlyWeather`, `Forecast`). Icon keys map to assets in `features/weather/weatherIcons.js`.
-- **Migration in progress**: `HourlyPage` and `DailyPage` (and `HourlyItem`/`DailyItem`) still render hardcoded arrays. The header search box isn't wired up. Recent work follows the pattern "add server endpoint/field → wire it into the client".
+- **Pages**: `WeatherDashboard` (Today) and `HourlyPage` each call `useForecast(cityName || CITY)` and pass slices to presentational components. Icon keys map to assets in `features/weather/weatherIcons.js`.
+- **Migration in progress**: `DailyPage` (and `DailyItem`) still renders a hardcoded array. `cityName` is state in `App.jsx`, set by the header search box; `CITY` (`src/config.js`, `"Hamburg"`) is the fallback before a search. Recent work follows the pattern "add server endpoint/field → wire it into the client".
 - Vite defines an `@` → `frontend/src` alias, but existing code uses relative imports.
 - ESLint includes `eslint-plugin-react`, so prop-types validation applies; components use `prop-types`.
 
