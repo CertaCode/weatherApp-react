@@ -114,7 +114,8 @@ export function mapForecast(data) {
   const { location, current } = data;
   const forecastDays = data.forecast.forecastday;
   const allHours = forecastDays.flatMap((d) => d.hour);
-  const [nowDate, nowTime] = location.localtime.split(" ");
+  const [nowDate, rawTime] = location.localtime.split(" ");
+  const nowTime = rawTime.padStart(5, "0"); // the provider can send "9:55"
   const currentHourStart = `${nowDate} ${nowTime.slice(0, 2)}:00`;
   const today = forecastDays[0];
 
@@ -137,7 +138,7 @@ export function mapForecast(data) {
       dateLabel: longDate(today.date),
       condition: toCondition(today.day.condition, 1),
       hi: Math.round(today.day.maxtemp_c),
-      tonight: mapTonight(allHours, location.localtime),
+      tonight: mapTonight(allHours, `${nowDate} ${nowTime}`),
     },
     hours: allHours
       .filter((h) => h.time >= currentHourStart)

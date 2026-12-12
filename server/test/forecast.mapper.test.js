@@ -167,6 +167,16 @@ describe("mapForecast: hours", () => {
   });
 });
 
+describe("mapForecast: unpadded provider hour", () => {
+  it.each([
+    ["9:55", "09:55"],
+    ["3:53", "03:53"], // before 06:00, so "tonight" takes its other path
+  ])("maps a local time of %s the same as %s", (unpadded, padded) => {
+    const result = mapForecast(at(`2026-11-23 ${unpadded}`));
+    expect(result).toEqual(mapForecast(at(`2026-11-23 ${padded}`)));
+  });
+});
+
 describe("mapForecast: days", () => {
   const { days } = mapForecast(at("2026-11-23 14:05"));
 
