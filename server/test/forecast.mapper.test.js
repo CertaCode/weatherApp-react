@@ -152,6 +152,12 @@ describe("mapForecast: hours", () => {
       condition: { text: raw.condition.text, icon: "night" },
       temperature: Math.round(raw.temp_c),
       humidity: raw.humidity,
+      realFeel: Math.round(raw.feelslike_c),
+      wind: `${raw.wind_dir} ${Math.round(raw.wind_kph)} km/h`,
+      windGust: `${raw.gust_kph} km/h`,
+      dewPoint: Math.round(raw.dewpoint_c),
+      visibility: raw.vis_km,
+      cloudCover: raw.cloud,
     });
   });
 
