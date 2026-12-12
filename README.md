@@ -20,7 +20,7 @@ The server maps the provider's raw response into the app's own shape (`{ locatio
 
 ## Getting started
 
-Requirements: Node.js 22 (20.19+ works) and a free [WeatherAPI.com](https://www.weatherapi.com/signup.aspx) key.
+Requirements: Node.js 22.12 or newer (see `.nvmrc`; `nvm use` picks it up) and a free [WeatherAPI.com](https://www.weatherapi.com/signup.aspx) key.
 
 ```bash
 # 1. Server
