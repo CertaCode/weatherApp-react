@@ -104,7 +104,9 @@ function mapTonight(hours, localtime) {
  *   current:  { condition: { text, icon }, temperature: 6, realFeel: 3, humidity: 81,
  *               wind: "SW 15 km/h", windGust: "24.8 km/h", airQuality: ... },
  *   today:    { dateLabel: "MON, NOV 23", condition: { text, icon }, hi: 8, tonight: { condition, lo } },
- *   hours:    [ { time: "14:00", condition: { text, icon }, temperature: 6, humidity: 81 }, ... up to 24 ],
+ *   hours:    [ { time: "14:00", condition: { text, icon }, temperature: 6, humidity: 81, realFeel: 3,
+ *                 wind: "SW 15 km/h", windGust: "24.8 km/h", dewPoint: 3, visibility: 10, cloudCover: 75 },
+ *               ... up to 24 ],
  *   days:     [ { day: "MON", date: "23/11", hi: 8, lo: 2, dayCondition, nightCondition, humidity: 83 }, ... ]
  * }
  */
@@ -112,7 +114,8 @@ export function mapForecast(data) {
   const { location, current } = data;
   const forecastDays = data.forecast.forecastday;
   const allHours = forecastDays.flatMap((d) => d.hour);
-  const [nowDate, nowTime] = location.localtime.split(" ");
+  const [nowDate, rawTime] = location.localtime.split(" ");
+  const nowTime = rawTime.padStart(5, "0"); // the provider can send "9:55"
   const currentHourStart = `${nowDate} ${nowTime.slice(0, 2)}:00`;
   const today = forecastDays[0];
 
@@ -135,7 +138,7 @@ export function mapForecast(data) {
       dateLabel: longDate(today.date),
       condition: toCondition(today.day.condition, 1),
       hi: Math.round(today.day.maxtemp_c),
-      tonight: mapTonight(allHours, location.localtime),
+      tonight: mapTonight(allHours, `${nowDate} ${nowTime}`),
     },
     hours: allHours
       .filter((h) => h.time >= currentHourStart)
@@ -145,6 +148,12 @@ export function mapForecast(data) {
         condition: toCondition(h.condition, h.is_day),
         temperature: Math.round(h.temp_c),
         humidity: h.humidity,
+        realFeel: Math.round(h.feelslike_c),
+        wind: `${h.wind_dir} ${Math.round(h.wind_kph)} km/h`,
+        windGust: `${h.gust_kph} km/h`,
+        dewPoint: Math.round(h.dewpoint_c),
+        visibility: h.vis_km,
+        cloudCover: h.cloud,
       })),
     days: forecastDays.map((d) => ({
       day: dayLabel(d.date),

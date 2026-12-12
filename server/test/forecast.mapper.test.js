@@ -152,12 +152,28 @@ describe("mapForecast: hours", () => {
       condition: { text: raw.condition.text, icon: "night" },
       temperature: Math.round(raw.temp_c),
       humidity: raw.humidity,
+      realFeel: Math.round(raw.feelslike_c),
+      wind: `${raw.wind_dir} ${Math.round(raw.wind_kph)} km/h`,
+      windGust: `${raw.gust_kph} km/h`,
+      dewPoint: Math.round(raw.dewpoint_c),
+      visibility: raw.vis_km,
+      cloudCover: raw.cloud,
     });
   });
 
   it("returns fewer entries when the forecast runs out", () => {
     const { hours } = mapForecast(at("2026-11-25 22:30"));
     expect(hours.map((h) => h.time)).toEqual(["22:00", "23:00"]);
+  });
+});
+
+describe("mapForecast: unpadded provider hour", () => {
+  it.each([
+    ["9:55", "09:55"],
+    ["3:53", "03:53"], // before 06:00, so "tonight" takes its other path
+  ])("maps a local time of %s the same as %s", (unpadded, padded) => {
+    const result = mapForecast(at(`2026-11-23 ${unpadded}`));
+    expect(result).toEqual(mapForecast(at(`2026-11-23 ${padded}`)));
   });
 });
 

@@ -1,22 +1,8 @@
 import { useState, useId } from "react";
 import PropTypes from "prop-types";
-import sunnyIcon from "../../assets/weather-icons/sun.svg";
-import rainIcon from "../../assets/weather-icons/rain.svg";
-import cloudyIcon from "../../assets/weather-icons/cloudy.svg";
-import partlyCloudyIcon from "../../assets/weather-icons/partly-cloudy.svg";
-import nightIcon from "../../assets/weather-icons/night.svg";
-import cloudyNightIcon from "../../assets/weather-icons/cloudy-night.svg";
+import getWeatherIcon from "./weatherIcons";
 import humidityIcon from "../../assets/humidity.svg";
 import "./HourlyItem.css";
-
-const icons = {
-  sunny: sunnyIcon,
-  rain: rainIcon,
-  cloudy: cloudyIcon,
-  "partly-cloudy": partlyCloudyIcon,
-  night: nightIcon,
-  "cloudy-night": cloudyNightIcon,
-};
 
 function HourlyItem({ data, defaultOpen = false }) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
@@ -33,8 +19,8 @@ function HourlyItem({ data, defaultOpen = false }) {
         <div className="hourly-item__main">
           <p className="hourly-item__time">{data.time}</p>
           <img
-            src={icons[data.condition] ?? sunnyIcon}
-            alt={data.condition.replace("-", " ")}
+            src={getWeatherIcon(data.condition.icon)}
+            alt={data.condition.text}
             className="hourly-item__icon"
           />
           <p className="hourly-item__temp">{data.temperature}°</p>
@@ -43,9 +29,9 @@ function HourlyItem({ data, defaultOpen = false }) {
         <p className="hourly-item__realfeel">RealFeel {data.realFeel}°</p>
 
         <div className="hourly-item__meta">
-          <div className="hourly-item__precipitation">
-            <img src={humidityIcon} alt="Precipitation" />
-            <p>{data.precipitation}%</p>
+          <div className="hourly-item__humidity">
+            <img src={humidityIcon} alt="Humidity" />
+            <p>{data.humidity}%</p>
           </div>
           <svg
             className={`hourly-item__chevron ${
@@ -70,12 +56,7 @@ function HourlyItem({ data, defaultOpen = false }) {
           {data.details.map((detail) => (
             <div className="hourly-item__detail" key={detail.label}>
               <dt>{detail.label}</dt>
-              <dd
-                className={
-                  detail.highlight ? "hourly-item__value--good" : undefined
-                }>
-                {detail.value}
-              </dd>
+              <dd>{detail.value}</dd>
             </div>
           ))}
         </dl>
@@ -87,15 +68,17 @@ function HourlyItem({ data, defaultOpen = false }) {
 HourlyItem.propTypes = {
   data: PropTypes.shape({
     time: PropTypes.string.isRequired,
-    condition: PropTypes.string.isRequired,
+    condition: PropTypes.shape({
+      text: PropTypes.string.isRequired,
+      icon: PropTypes.string.isRequired,
+    }).isRequired,
     temperature: PropTypes.number.isRequired,
     realFeel: PropTypes.number.isRequired,
-    precipitation: PropTypes.number.isRequired,
+    humidity: PropTypes.number.isRequired,
     details: PropTypes.arrayOf(
       PropTypes.shape({
         label: PropTypes.string.isRequired,
         value: PropTypes.string.isRequired,
-        highlight: PropTypes.bool,
       }),
     ).isRequired,
   }).isRequired,
