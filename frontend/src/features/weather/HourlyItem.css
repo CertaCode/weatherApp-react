@@ -70,7 +70,7 @@
     gap: 14px;
 }
 
-.hourly-item__precipitation {
+.hourly-item__humidity {
     display: flex;
     align-items: center;
     gap: 4px;
@@ -78,7 +78,7 @@
     color: var(--text-h);
 }
 
-.hourly-item__precipitation img {
+.hourly-item__humidity img {
     width: 20px;
     height: 20px;
     object-fit: contain;
@@ -126,10 +126,6 @@
 
 .hourly-item__detail:nth-last-child(-n + 2) {
     border-bottom: 0;
-}
-
-.hourly-item__value--good {
-    color: var(--color-green-500) !important;
 }
 
 @media (max-width: 640px) {
