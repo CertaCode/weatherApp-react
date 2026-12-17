@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/CertaCode/weatherApp-react/actions/workflows/ci.yml/badge.svg)](https://github.com/CertaCode/weatherApp-react/actions/workflows/ci.yml)
 
-A weather app that shows current conditions, today's summary, an hourly strip and a multi-day forecast for one city. All times are shown in the city's own local time.
+A weather app that shows current conditions, today's summary, an hourly strip and a multi-day forecast for any city you search. All times are shown in the city's own local time.
 
 <!-- Screenshot: add one at docs/screenshot.png and uncomment the line below -->
 <!-- ![FishWeather Today page](docs/screenshot.png) -->
