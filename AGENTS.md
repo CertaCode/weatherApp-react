@@ -5,6 +5,7 @@ Weather and forecast app for one city. Read `CLAUDE.md` for commands and archite
 ## Index
 | File or folder | What it is |
 |---|---|
+| `weatherApp-react.md` | Graph hub: links to this project's notes |
 | `CLAUDE.md` | Commands, architecture, conventions |
 | `README.md` | Overview, setup, API endpoints |
 | `CONTEXT.md` | Meaning of the app's terms, such as city-local time |
